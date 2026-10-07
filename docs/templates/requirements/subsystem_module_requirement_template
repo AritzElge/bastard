@@ -1,0 +1,39 @@
+# SSRS-[SUBSYS]-MOD-[name]: [Module Name] Requirements Specification
+
+## 1. Module Identification and Scope
+- **Subsystem Code:** [e.g., BEH]
+- **Module Identifier:** [e.g., MOD-PARSER]
+- **Scope:** Defines the specific functional, interface, and performance requirements that this module must satisfy to fulfill its role within the parent subsystem.
+
+## 2. Applicable Standards & References
+- [Reference to parent SSRS or standard, e.g., IEC 61131-3 / PLCopen XML]
+
+## 3. Module Requirements
+
+### 3.1 Functional Requirements
+Specify the exact data transformations, inputs, and outputs of the module.
+
+| Identifier | Requirement Name | Technical Specification |
+|------------|------------------|-------------------------|
+| **REQ-[SUBSYS]-[MOD]-FUN-001** | [Name] | [The module shall...] |
+
+### 3.2 Interface Requirements
+Specify interactions with other modules or external libraries.
+
+| Identifier | Interface Target | Technical Specification |
+|------------|------------------|-------------------------|
+| **REQ-[SUBSYS]-[MOD]-INT-001** | [Target] | [The module must accept/expose...] |
+
+### 3.3 Performance & Constraints
+Execution limits, determinism, or memory constraints.
+
+| Identifier | Constraint Type | Technical Specification |
+|------------|-----------------|-------------------------|
+| **REQ-[SUBSYS]-[MOD]-PER-001** | [Type] | [The module must complete execution within...] |
+
+## 4. Traceability Matrix
+Mapping module requirements to parent subsystem requirements.
+
+| Module Requirement ID | Parent SSRS Requirement ID | Verification Method |
+|-----------------------|----------------------------|---------------------|
+| REQ-BEH-PARSER-FUN-001 | REQ-BEH-FUN-002            | Unit Test (Inspection) |

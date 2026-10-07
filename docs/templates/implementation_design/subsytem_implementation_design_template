@@ -1,0 +1,25 @@
+# SSysID-[SUBSYS]-00-[name]: [Subsystem Name]
+
+## 1. Overview
+[Brief description of the subsystem's global responsibility and scope.]
+
+## 2. External Dependencies
+- `dependency_1`
+- `dependency_2`
+
+## 3. Subsystem Architecture & Data Flow
+[Mermaid flowchart showing how the modules inside this subsystem interact and pass data.]
+
+```mermaid
+graph TD
+    Input[Input Data] --> ModA[Module A: Parser]
+    ModA --> IR[Intermediate Representation]
+    IR --> ModB[Module B: Mermaid Backend]
+    IR --> ModC[Module C: Python Backend]
+    ModB --> Output1[Diagram .mmd]
+    ModC --> Output2[Code .py]
+```
+
+## 4. Module Index
+- **`[Module 1 Name]`**: Brief description and link to its module design (`SSysID-[SUBSYS]-MOD-[name].md`).
+- **`[Module 2 Name]`**: Brief description and link to its module design.

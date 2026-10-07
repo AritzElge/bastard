@@ -1,0 +1,18 @@
+Para cubrir el 100% de la especificación del parser y el compilador de Behavior, un conjunto robusto de 4 a 5 casos de prueba es óptimo. Cada uno debe aislar una característica estructural distinta:
+
+case_01_simple.xml
+ (Ya existente):
+
+Objetivo: Flujo secuencial básico (Paso inicial $\rightarrow$ Transición con condición simple $\rightarrow$ Paso final).
+case_02_actions.xml (Añadir):
+
+Objetivo: Pasos con acciones asociadas (actionBlock / action con calificadores como N, S, R y expresiones ST en xhtml:p).
+case_03_divergence_convergence.xml (Añadir):
+
+Objetivo: Bifurcaciones y uniones de selección y/o simultáneas (selectionDivergence, selectionConvergence, múltiples transiciones salientes o convergentes).
+case_04_jump.xml (Añadir):
+
+Objetivo: Saltos incondicionales a pasos concretos (jumpStep con atributo targetName).
+case_05_errors.xml (Opcional, para pruebas negativas en test de parser):
+
+Objetivo: XMLs mal formados o sin bloque SFC válido para verificar que el parser lanza correctamente las excepciones esperadas (ValueError).

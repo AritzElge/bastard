@@ -1,0 +1,122 @@
+{
+  "pou_name": "test_001",
+  "nodes": {
+    "1": {
+      "local_id": "1",
+      "kind": "step",
+      "name": "Step0",
+      "initial": true,
+      "condition": "",
+      "target_name": "",
+      "actions": []
+    },
+    "3": {
+      "local_id": "3",
+      "kind": "transition",
+      "name": "",
+      "initial": false,
+      "condition": "condition_1",
+      "target_name": "",
+      "actions": []
+    },
+    "4": {
+      "local_id": "4",
+      "kind": "step",
+      "name": "Step1",
+      "initial": false,
+      "condition": "",
+      "target_name": "",
+      "actions": [
+        {
+          "name": "",
+          "qualifier": "N",
+          "statement": "action_1"
+        }
+      ]
+    },
+    "6": {
+      "local_id": "6",
+      "kind": "transition",
+      "name": "",
+      "initial": false,
+      "condition": "condition_2",
+      "target_name": "",
+      "actions": []
+    },
+    "7": {
+      "local_id": "7",
+      "kind": "step",
+      "name": "Step2",
+      "initial": false,
+      "condition": "",
+      "target_name": "",
+      "actions": [
+        {
+          "name": "",
+          "qualifier": "N",
+          "statement": "action_2"
+        }
+      ]
+    },
+    "8": {
+      "local_id": "8",
+      "kind": "transition",
+      "name": "",
+      "initial": false,
+      "condition": "condition_3",
+      "target_name": "",
+      "actions": []
+    },
+    "9": {
+      "local_id": "9",
+      "kind": "jumpstep",
+      "name": "",
+      "initial": false,
+      "condition": "",
+      "target_name": "Step0",
+      "actions": []
+    }
+  },
+  "incoming": {
+    "1": [],
+    "3": [
+      "1"
+    ],
+    "4": [
+      "3"
+    ],
+    "6": [
+      "4"
+    ],
+    "7": [
+      "6"
+    ],
+    "8": [
+      "7"
+    ],
+    "9": [
+      "8"
+    ]
+  },
+  "outgoing": {
+    "1": [
+      "3"
+    ],
+    "3": [
+      "4"
+    ],
+    "4": [
+      "6"
+    ],
+    "6": [
+      "7"
+    ],
+    "7": [
+      "8"
+    ],
+    "8": [
+      "9"
+    ],
+    "9": []
+  }
+}

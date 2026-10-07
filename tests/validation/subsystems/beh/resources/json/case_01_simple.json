@@ -1,0 +1,42 @@
+{
+  "pou_name": "test_001",
+  "nodes": {
+    "1": {
+      "local_id": "1",
+      "kind": "step",
+      "name": "Step0",
+      "initial": true,
+      "condition": "",
+      "target_name": "",
+      "actions": []
+    },
+    "3": {
+      "local_id": "3",
+      "kind": "transition",
+      "name": "",
+      "initial": false,
+      "condition": "condition_1",
+      "target_name": "",
+      "actions": []
+    },
+    "4": {
+      "local_id": "4",
+      "kind": "step",
+      "name": "Step1",
+      "initial": false,
+      "condition": "",
+      "target_name": "",
+      "actions": []
+    }
+  },
+  "incoming": {
+    "1": [],
+    "3": ["1"],
+    "4": ["3"]
+  },
+  "outgoing": {
+    "1": ["3"],
+    "3": ["4"],
+    "4": []
+  }
+}

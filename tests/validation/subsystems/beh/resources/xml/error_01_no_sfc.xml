@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0201" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="Desconocido" productName="Sin nombre" productVersion="1" creationDateTime="2026-08-15T14:16:35"/>
+  <contentHeader name="Sin nombre" modificationDateTime="2026-08-15T14:18:20"/>
+  <types>
+    <dataTypes/>
+    <pous>
+      <pou name="test_error_001" pouType="program">
+        <body>
+          <!-- No SFC valid block -->
+          <FBD>
+            <inoutVariable localId="1" negated="false"/>
+          </FBD>
+        </body>
+      </pou>
+    </pous>
+  </types>
+</project>

@@ -1,0 +1,16 @@
+[BEHAVIOR_IR]
+
+[RS_TABLE]
+step.Step0.sets = [(Step2) AND (condition_3)]
+step.Step0.resets = [(Step1)]
+step.Step1.sets = [(Step0) AND (condition_1)]
+step.Step1.resets = [(Step2)]
+step.Step2.sets = [(Step1) AND (condition_2)]
+step.Step2.resets = [(Step0)]
+
+[ACTION_TABLE]
+action.DefaultAction.trigger_stages = [Step1, Step2]
+action.DefaultAction.condition = None
+action.DefaultAction.statement = action_1
+action.DefaultAction.else_statement = None
+
