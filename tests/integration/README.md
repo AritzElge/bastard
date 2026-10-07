@@ -5,11 +5,11 @@ To launch Unit Tests based on pytest found in this folder, the next commnands ca
 1. For a specific subsystem:
 
 ```python
-python3 -m pytest tests/verification/subsystems/beh/
+python3 -m pytest tests/integration/subsystems/beh/
 ```
 
 2. For an specific script:
 
 ```python
-python3 -m pytest tests/verification/subsystems/beh/test_beh_001-parser.py
+python3 -m pytest tests/integration/subsystems/beh/test_beh_001-parser.py
 ```
