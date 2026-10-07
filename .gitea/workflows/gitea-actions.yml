@@ -11,45 +11,45 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+      - uses: actions/checkout@v3
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.12.3'
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12.3'
 
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-    # - name: Documentation existence verification
-    #   run: ***
+      # - name: Documentation existence verification
+      #   run: ***
 
-    # - name: Documentation Traceability verification
-    #   run: ***
+      # - name: Documentation Traceability verification
+      #   run: ***
 
-    # - name: Documentation as Single Source of Truth verification
-    #   run: ***
+      # - name: Documentation as Single Source of Truth verification
+      #   run: ***
 
-    # - name: Implementation from Documentation verification
-    #   run: ***
+      # - name: Implementation from Documentation verification
+      #   run: ***
 
-    # - name: Behaviour Implementation
-    #   run: ***
+      # - name: Behaviour Implementation
+      #   run: ***
 
-    # Integration Tests
+      # Integration Tests
 
-    - name: IR Subsystem Integration Tests
-      run: |
-        python3 -m pytest tests/integration/subsystems/ir/
+      - name: IR Subsystem Integration Tests
+        run: |
+          python3 -m pytest tests/integration/subsystems/ir/
 
-    - name: BEH Subsystem Integration Tests
-      run: |
-        python3 -m pytest tests/integration/subsystems/beh/
+      - name: BEH Subsystem Integration Tests
+        run: |
+          python3 -m pytest tests/integration/subsystems/beh/
 
-    # - name: Verification tests
-    #   run: ***
+      # - name: Verification tests
+      #   run: ***
 
-    # - name: Validation tests
-    #   run: ***
+      # - name: Validation tests
+      #   run: ***
