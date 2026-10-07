@@ -1,6 +1,6 @@
 from __future__ import annotations
 import pytest
-from src.subsystems.beh.irtables import StepRSRule, ActionRule, BehaviorIR
+from src.subsystems.ir.irtables import StepRSRule, ActionRule, BehaviorIR
 
 def test_step_rs_rule_initialization() -> None:
     """Valida la instanciación y valores por defecto de StepRSRule."""
