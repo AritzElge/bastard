@@ -44,6 +44,8 @@ jobs:
           ./venv/bin/pytest tests/integration/subsystems/ir/
 
       - name: BEH Subsystem Integration Tests
+        env:
+          PYTHONPATH: .
         run: |
           ./venv/bin/pytest tests/integration/subsystems/beh/
 
