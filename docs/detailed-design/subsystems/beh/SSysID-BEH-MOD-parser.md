@@ -56,6 +56,52 @@ graph TD
     H --> B
 ```
 
+### `prev_steps(node_id: str, nodes: Dict[str, ASTNode], incoming: Dict[str, List[str]], seen: Optional[Set[str]] = None) -> Set[str]`
+Recursively traces backward though the graph to resolve preceding active steps.
+
+```mermaid
+graph TD
+    START([Start]) --> A["LD node_id, nodes, incoming, seen"]
+    A --> B{"seen is None"}
+    B -- True --> C["SET seen = set()"]
+    B -- False --> D["CMP node_id IN seen"]
+    C --> D
+    D --> E{"ALREADY_SEEN<br/>JMPC"}
+    E -- True --> END_EMPTY([End])
+    E -- False --> F["CALL seen.add(node_id)<br/>LD n = nodes[node_id]"]
+    F --> G{"CMP n.kind, 'step'<br/>JMPC"}
+    G -- True --> END_STEP([End])
+    G -- False --> H["CREATE set out = {}<br/>LD ptr = incoming.get(node_id, []).begin()"]
+    H --> I{"HAS_NEXT(ptr)<br/>JMPC"}
+    I -- False --> END_OUT([End])
+    I -- True --> J["CAL prev_steps(*ptr, nodes, incoming, seen)<br/>UNION out with result"]
+    J --> K["INC ptr<br/>JMP I"]
+```
+
+### `next_steps(node_id: str, nodes: Dict[str, ASTNode], outgoing: Dict[str, List[str]], seen: Optional[Set[str]] = None) -> Set[str]`
+Recursively traces forward though the graph to resolve succeding steps or jump targets.
+
+```mermaid
+graph TD
+    START([Start]) --> A["LD node_id, nodes, outgoing, seen"]
+    A --> B{"seen is None"}
+    B -- True --> C["SET seen = set()"]
+    B -- False --> D["CMP node_id IN seen"]
+    C --> D
+    D --> E{"ALREADY_SEEN<br/>JMPC"}
+    E -- True --> END_EMPTY([End])
+    E -- False --> F["CALL seen.add(node_id)<br/>LD n = nodes[node_id]"]
+    F --> G{"CMP n.kind, 'step'<br/>JMPC"}
+    G -- True --> END_STEP([End])
+    G -- False --> H{"CMP n.kind, 'jumpStep'<br/>JMPC"}
+    H -- True --> END_JUMP([End])
+    H -- False --> I["CREATE set out = {}<br/>LD ptr = outgoing.get(node_id, []).begin()"]
+    I --> J{"HAS_NEXT(ptr)<br/>JMPC"}
+    J -- False --> END_OUT([End])
+    J -- True --> K["CAL next_steps(*ptr, nodes, outgoing, seen)<br/>UNION out with result"]
+    K --> L["INC ptr<br/>JMP J"]
+```
+
 ### `get_text_recursive(elem: Optional[ET.Element]) -> str`
 Recursively extracts and concatenates text and tail content from an XML element subtree.
 

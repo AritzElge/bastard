@@ -12,6 +12,34 @@ Responsible for consuming the raw AST graph (`ASTNode` instances) and compiling 
 
 ## 3. Function Flowcharts
 
+### `build_edges(nodes: Dict[str, ASTNode], incoming: Dict[str, List[str]], outgoing: Dict[str, List[str]]) -> Tuple[Set[str]], Set[Tuple[str, str, str]], Set[str]]`
+Compiles raw nodes and connections into direct step-to-step edges conditioned by transitions.
+
+```mermaid
+graph TD
+    START([Start]) --> A["LD nodes, incoming, outgoing<br/>CREATE sets: steps, initial, edges"]
+    A --> B["LD ptr = nodes.values().begin()"]
+    B --> C{"HAS_NEXT(ptr)<br/>JMPC"}
+    C -- False --> D["LD transition_ptr = nodes.values().begin()"]
+    C -- True --> E["LD *ptr -> n<br/>CMP n.kind, 'step'"]
+    E --> F{"IS_STEP<br/>JMPC"}
+    F -- True --> G["EXTRACT step name / ID<br/>ADD to steps<br/>CMP n.initial"]
+    F -- False --> H["INC ptr<br/>JMP C"]
+    G --> I{"IS_INITIAL<br/>JMPC"}
+    I -- True --> J["ADD to initial set"]
+    I -- False --> H
+    J --> H
+    D --> K{"HAS_NEXT(transition_ptr)<br/>JMPC"}
+    K -- False --> L["RET steps, edges, initial"]
+    K -- True --> M["LD *transition_ptr -> tn<br/>CMP tn.kind, 'transition'"]
+    M --> N{"IS_TRANSITION<br/>JMPC"}
+    N -- True --> O["LD cond = tn.condition OR 'TRUE'<br/>CAL prev_steps(tn.local_id) -> p"]
+    N -- False --> P["INC transition_ptr<br/>JMP K"]
+    O --> Q["LOOP dest in outgoing[tn.local_id]<br/>CAL next_steps(dest) -> q"]
+    Q --> R["CARTESIAN_PRODUCT p x q<br/>ADD (a, b, cond) TO edges"]
+    R --> P
+```
+
 ### `compile_rs_table(nodes: Dict[str, ASTNode], incoming: Dict[str, List[str]], outgoing: Dict[str, List[str]]) -> Dict[str, StepRSRule]`
 Compiles graph connectivity into structured `StepRSRule` objects containing sets and resets for each control step.
 

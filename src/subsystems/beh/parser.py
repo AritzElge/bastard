@@ -32,6 +32,42 @@ def find_first_child(elem: ET.Element, name: str) -> Optional[ET.Element]:
             return c
     return None
 
+# prev_steps(node_id: str, nodes: Dict[str, ASTNode], incoming: Dict[str, List[str]], seen: Optional[Set[str]] = None) -> Set[str]
+def prev_steps(node_id: str, nodes: Dict[str, ASTNode], incoming: Dict[str, List[str]], seen: Optional[Set[str]] = None) -> Set[str]:
+    if seen is None:
+        seen = set()
+    if node_id in seen:
+        return set()
+    seen.add(node_id)
+
+    n = nodes[node_id]
+    if n.kind == "step":
+        return {n.name or f"ID_{n.local_id}"}
+    
+    out: Set[str] = set()
+    for p in incoming.get(node_id, []):
+        out |= prev_steps(p, nodes, incoming, set(seen))
+    return out
+
+# next_steps(node_id: str, nodes: Dict[str, ASTNode], outgoing: Dict[str, List[str]], seen: Optional[Set[str]] = None) -> Set[str]
+def next_steps(node_id: str, nodes: Dict[str, ASTNode], outgoing: Dict[str, List[str]], seen: Optional[Set[str]] = None) -> Set[str]:
+    if seen is None:
+        seen = set()
+    if node_id in seen:
+        return set()
+    seen.add(node_id)
+
+    n = nodes[node_id]
+    if n.kind == "step":
+        return {n.name or f"ID_{n.local_id}"}
+    if n.kind == "jumpStep":
+        return {n.target_name} if n.target_name else set()
+    
+    out: Set[str] = set()
+    for p in outgoing.get(node_id, []):
+        out |= next_steps(p, nodes, outgoing, set(seen))
+    return out
+
 # 4. get_text_recursive(elem: Optional[ET.Element]) -> str
 
 def get_text_recursive(elem: Optional[ET.Element]) -> str:

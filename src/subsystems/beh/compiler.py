@@ -9,7 +9,32 @@ from __future__ import annotations
 from typing import Dict, List, Set, Tuple, Any
 from .astnode import ASTNode
 from ..ir.irtables import StepRSRule, ActionRule, BehaviorIR
-from .mermaid import prev_steps, next_steps
+from .parser import prev_steps, next_steps
+
+# build_edges(nodes: Dict[str, ASTNode], incoming: Dict[str, List[str]], outgoing: Dict[str, List[str]]) -> Tuple[Set[str]], Set[Tuple[str, str, str]], Set[str]]
+def build_edges(nodes: Dict[str, ASTNode], incoming: Dict[str, List[str]], outgoing: Dict[str,List[str]]) -> Tuple[Set[str], Set[Tuple[str, str, str]], Set[str]]:
+    steps: Set[str] = set()
+    initial: Set[str] = set()
+    for n in nodes.values():
+        if n.kind == "step":
+            s = n.name or f"ID_{n.local_id}"
+            steps.add(s)
+            if n.initial:
+                initial.add(s)
+    
+    edges: Set[Tuple[str, str, str]] = set()
+    for n in nodes.values():
+        if n.kind != "transition":
+            continue
+        cond = n.condition or "TRUE"
+        p = prev_steps(n.local_id, nodes, incoming)
+        q = set()
+        for dest in outgoing.get(n.local_id, []):
+            q |= next_steps(dest, nodes, outgoing)
+        for a in p:
+            for b in q:
+                edges.add((a, b, cond))
+    return steps, edges, initial
 
 def compile_rs_table(nodes: Dict[str, ASTNode], incoming: Dict[str, List[str]], outgoing: Dict[str, List[str]]) -> Dict[str, StepRSRule]:
     """
