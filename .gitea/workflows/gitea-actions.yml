@@ -9,6 +9,7 @@ on:
 
 jobs:
   test:
+    name: Automated Pipeline
     runs-on: ubuntu-latest
 
     steps:
