@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -16,9 +17,8 @@ jobs:
       - name: Install dependencies
         run: |
           python3 -m venv venv
-          source venv/bin/activate
-          pip install --upgrade pip
-          pip install -r requirements.txt
+          ./venv/bin/pip install --upgrade pip
+          ./venv/bin/pip install -r requirements.txt
 
       # - name: Documentation existence verification
       #   run: ***
@@ -39,11 +39,11 @@ jobs:
 
       - name: IR Subsystem Integration Tests
         run: |
-          python3 -m pytest tests/integration/subsystems/ir/
+          ./venv/bin/pytest tests/integration/subsystems/ir/
 
       - name: BEH Subsystem Integration Tests
         run: |
-          python3 -m pytest tests/integration/subsystems/beh/
+          ./venv/bin/pytest tests/integration/subsystems/beh/
 
       # - name: Verification tests
       #   run: ***
