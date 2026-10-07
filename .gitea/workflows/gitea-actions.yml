@@ -38,6 +38,8 @@ jobs:
       # Integration Tests
 
       - name: IR Subsystem Integration Tests
+        env:
+          PYTHONPATH: .
         run: |
           ./venv/bin/pytest tests/integration/subsystems/ir/
 
