@@ -1,0 +1,57 @@
+name: Run Automated Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Automated Pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install dependencies
+        run: |
+          python3 -m venv venv
+          ./venv/bin/pip install --upgrade pip
+          ./venv/bin/pip install -r requirements.txt
+
+      # - name: Documentation existence verification
+      #   run: ***
+
+      # - name: Documentation Traceability verification
+      #   run: ***
+
+      # - name: Documentation as Single Source of Truth verification
+      #   run: ***
+
+      # - name: Implementation from Documentation verification
+      #   run: ***
+
+      # - name: Behaviour Implementation
+      #   run: ***
+
+      # Integration Tests
+
+      - name: IR Subsystem Integration Tests
+        env:
+          PYTHONPATH: .
+        run: |
+          ./venv/bin/pytest tests/integration/subsystems/ir/
+
+      - name: BEH Subsystem Integration Tests
+        env:
+          PYTHONPATH: .
+        run: |
+          ./venv/bin/pytest tests/integration/subsystems/beh/
+
+      # - name: Verification tests
+      #   run: ***
+
+      # - name: Validation tests
+      #   run: ***
