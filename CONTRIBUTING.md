@@ -43,7 +43,7 @@ graph TD
 
     A([Observe a Need]):::core --> B{Is it necessary for the project?}:::core
     B -->|No| C[Do nothing]:::core
-    B -->|Yes| W[Create Main Issue]:::core
+    B -->|Yes| W[Create Development Issue]:::core
 
     W --> D[Create Requirements Issue]:::req
     D --> E[Open Requirements Branch]:::req
@@ -86,20 +86,76 @@ graph TD
     AC -->|No - Requirement Flaw| AD[Merge PR & Close Validation Issue & Reopen Requirements Issue]:::vv
     AD --> E
     AC -->|Yes - Pass| AE[Merge PR & Close Validation Issue]:::vv
-    AE --> AF([Close Main Issue]):::core
+    AE --> AF([Close Development Issue]):::core
 ```
 
+The branches should look like the next diagram:
+
+```mermaid
+gitGraph
+    commit type: HIGHLIGHT id: "last release" tag: "release/last_version"
+    branch development
+    checkout development
+
+    branch "develop/issue_name"
+    checkout "develop/issue_name"
+    commit id: "SE update"
+
+    branch "req/issue_name"
+    checkout "req/issue_name"
+    commit id: "Requirements Update"
+    checkout "develop/issue_name"
+    merge "req/issue_name" id: "Merged Requirement"
+    
+    branch "design/issue_name"
+    checkout "design/issue_name"
+    commit id: "System Design"
+    checkout "develop/issue_name"
+    merge "design/issue_name" id: "Merged Design"
+    
+    branch "feat/issue_name"
+    checkout "feat/issue_name"
+    commit id: "System Implementation"
+    checkout "develop/issue_name"
+    merge "feat/issue_name" id: "Merged Implementation"
+    
+    branch "integ/issue_name"
+    checkout "integ/issue_name"
+    commit id: "Integration Tests Update"
+    checkout "develop/issue_name"
+    merge "integ/issue_name" id: "Merged Integration"
+    
+    branch "verify/issue_name"
+    checkout "verify/issue_name"
+    commit id: "Verification Tests Update"
+    checkout "develop/issue_name"
+    merge "verify/issue_name" id: "Merged Verification"
+
+    branch "val/issue_name"
+    checkout "val/issue_name"
+    commit id: "Validation Tests Update"
+    checkout "develop/issue_name"
+    merge "val/issue_name" id: "Merged Validation"
+
+    checkout development
+    merge "develop/issue_name" id: "Merged issue_name"
+    commit id: "Merged another issue"
+
+    checkout main
+    merge development type: HIGHLIGHT id: "new release" tag: "release/new_version"
+```    
+
 1. **Issue Tracking**:
-   - No change, refactoring, or feature is implemented without a prior formal Issue detailing its rationale and traceability. Branches must explicitly tell their nature (req/..., design/..., feat/..., verify/...).
+   - No change, refactoring, or feature is implemented without a prior formal Issue detailing its rationale and traceability. Branches must explicitly tell their nature (develop/..., req/..., design/..., feat/..., integ/..., verify/..., val/...).
    - On verification/validation/integration failure, the corresponding upstream Issue is reopened rather than creating a new one, preserving discussion history and traceability.
 2. **Documentation-Driven Engineering**:
    - Requirements and design specifications must be updated *before* code implementation.
    - Traceability links must be maintained between requirements and verification artifacts.
-4. **Code Quality Gates**:
+3. **Code Quality Gates**:
    - Zero dynamic memory allocation (`malloc` / `heap` usage is strictly prohibited).
    - Full compliance with static analysis rules and coding guidelines.
    - Verification through reproducible testing procedures.
    - **Mandatory Binary Formal Audit**: Every example or reference implementation provided in the repository must undergo and pass a formal binary audit, including static analysis and predictability verification on the target compiled output.
-5. **Review & Merge**:
+4. **Review & Merge**:
    - No PR can merge into main branch without explicit approval of the system architect, CI/CD validation and required documental traces.
    - Every Pull Request for Implementation, Integration, Verification, or Validation must include the corresponding execution logs, test reports, or traceability matrices as mandatory artifacts before review and merge.
