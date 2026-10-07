@@ -1,4 +1,4 @@
-# SSysID-BEH-MOD-irtables: IR Data Models Module
+# SSysID-IR-MOD-irtables: IR Data Models Module
 
 ## 1. Overview
 Defines the typed data structures (`StepRSRule`, `ActionRule`, and `BehaviorIR`) acting as the Intermediate Representation (IR) contract produced by the behavior compiler and consumed by downstream backend generators.

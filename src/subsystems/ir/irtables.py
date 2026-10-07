@@ -1,7 +1,7 @@
 """
 Module: irtables.py
-Subsystem: Behavior Compiler (BEH)
-Source of Truth: docs/implementation/subsystems/beh/SSysID-BEH-MOD-irtables.md
+Subsystem: Intermediate Representation (IR)
+Source of Truth: docs/implementation/subsystems/ir/SSysID-IR-MOD-irtables.md
 Author: Aritz Elgezabal
 """
 

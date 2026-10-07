@@ -8,7 +8,7 @@ Author: Aritz Elgezabal
 from __future__ import annotations
 from typing import Dict, List, Set, Tuple, Any
 from .astnode import ASTNode
-from .irtables import StepRSRule, ActionRule, BehaviorIR
+from ..ir.irtables import StepRSRule, ActionRule, BehaviorIR
 from .mermaid import prev_steps, next_steps
 
 def compile_rs_table(nodes: Dict[str, ASTNode], incoming: Dict[str, List[str]], outgoing: Dict[str, List[str]]) -> Dict[str, StepRSRule]:
