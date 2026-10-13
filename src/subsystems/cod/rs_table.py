@@ -77,7 +77,7 @@ def build_rstable_file_header_by_backend(backend: str = "python"):
     Gets the template for the file header
     """
     backend_config = BACKENDS[backend]
-    file_header_template = backend_config["templates"]["file_header"]
+    file_header_template = backend_config["templates"]["rstable_file_header"]
     
     return file_header_template
 
