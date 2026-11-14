@@ -25,7 +25,7 @@ def create_rstable_output_file():
     Creates the output directory if it does not exist and initializes the rs_table output file.
     """
     # 1. Ensure output directory exists:
-    OUTPUT_PATH.mkdir(parents=True, exists_ok=True)
+    OUTPUT_PATH.mkdir(parents=True, exist_ok=True)
 
     # 2. Initialize output file (python as default) match-case to be implemented later
     output_file_path = OUTPUT_PATH / "rs_table.py"
@@ -78,7 +78,11 @@ def build_rstable_file_header_by_backend(backend: str = "python"):
     """
     backend_config = BACKENDS[backend]
     file_header_template = backend_config["templates"]["rstable_file_header"]
-    
+    file_header_template = file_header_template.format(
+        version_major_number=2,
+        version_minor_number=0,
+        version_build_number=0)
+
     return file_header_template
 
 def build_rstable_function_header_by_backend(rstable_function_name: str, backend: str = "python"):
@@ -133,7 +137,7 @@ def build_rstable_condition_token(token: str, backend: str = "python"):
     if token in backend_config["operator"]:
         token = backend_config["operator"][token]
     elif token.startswith("Step"):
-        token_id = token.replace("Step", "")
+        token_id = token.replace("Step", "") # re.fullmatch(r"Step(\d+)", token) ???
         step_template = backend_config["templates"]["step_id"]
         token = step_template.format(step_id=token_id)
 
@@ -169,11 +173,14 @@ def write_rstable_line(code_line: str, output_file_path: str):
     
     return None
 
-def write_rstable_function_header(rs_table_name: str, output_file_path: str):
+def write_rstable_function_header(rs_table_name: str, output_file_path: str, is_main: bool = False):
     """
     Creates the header of the rstable function
     """
-    rstable_function_name: str = get_rstable_function_name(rs_table_name)
+    if is_main:
+            rstable_function_name = rs_table_name
+    else:
+        rstable_function_name: str = get_rstable_function_name(rs_table_name)
 
     header_code: str = build_rstable_function_header_by_backend(rstable_function_name)
 
@@ -187,7 +194,7 @@ def parse_rstable_line(cleaned_line: str):
     Returns: step_name (str), rule_type (str), condition (str)
     """
     # 1. Split by '=' to isolate conditions from the rest
-    left, right = cleaned_line.split("=")
+    left, right = cleaned_line.split("=", 1)
     
     # 2. Split left side by dot (.)
     # Example: "step.Step0.sets" -> ["step", "Step0", "sets"]
@@ -287,7 +294,7 @@ def write_rstable_list_function_header(output_file_path: str):
     Writes rstable main function header
     """
     rstable_list_function_name = "rs_table"
-    write_rstable_function_header(rstable_list_function_name, output_file_path)
+    write_rstable_function_header(rstable_list_function_name, output_file_path, is_main=True)
 
     return None
 

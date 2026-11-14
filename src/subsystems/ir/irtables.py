@@ -12,7 +12,7 @@ from typing import Dict, List, Set, Optional, Any
 @dataclass
 class StepRSRule:
     """Represents the Set and Reset conditions for a specific GRAFCET step."""
-    sets: Set[str] = field(default_factory=set)
+    sets: Set[str] = field(default_factory=set) #touple instead?
     resets: Set[str] = field(default_factory=set)
 
 @dataclass
