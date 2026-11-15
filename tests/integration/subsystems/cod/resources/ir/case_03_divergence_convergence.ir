@@ -1,0 +1,25 @@
+[BEHAVIOR_IR]
+
+[RS_TABLE]
+step.Step0.sets = []
+step.Step0.resets = [(Step1)]
+step.Step1.sets = [(Step0) AND (condition_1)]
+step.Step1.resets = [(Step2) OR (Step3)]
+step.Step2.sets = [(Step1) AND (condition_2)]
+step.Step2.resets = [(Step4) AND (Step5)]
+step.Step3.sets = [(Step1) AND (!condition_2)]
+step.Step3.resets = [(Step7)]
+step.Step4.sets = [(Step2) AND (condition_3)]
+step.Step4.resets = [(Step6)]
+step.Step5.sets = [(Step2) AND (condition_3)]
+step.Step5.resets = [(Step7)]
+step.Step6.sets = [(Step4) AND (condition_4)]
+step.Step6.resets = [(Step7)]
+step.Step7.sets = [(Step3) AND (condition_O) AND (Step5) AND (condition_Y) AND (Step6) AND (condition_Y)]
+step.Step7.resets = []
+
+[ACTION_TABLE]
+action.DefaultAction.trigger_stages = [Step1, Step2]
+action.DefaultAction.condition = None
+action.DefaultAction.statement = action_1
+action.DefaultAction.else_statement = None
